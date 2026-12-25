@@ -7,7 +7,7 @@
 - `go.mod`: Pure Go standard-library module (`github.com/abelokoj/freeshowd`, zero third-party dependencies).
 - `internal/schema/show.go` and `internal/schema/show_test.go`: Clean-room Go structs for `.show` presentation documents, slide groups, stage-monitor notes, layout sequences, and canonical verse-range coordinates (~190 lines of Go).
 - `cmd/freeshowd/main.go`: Minimal CLI entry point loading baseline fixture counts from `fixtures/`.
-- `fixtures/shows/` and `fixtures/scriptures/`: Synthetic `.show.json` presentation fixture and strictly `Public Domain` scripture corpus (`bbe_public_domain.tsv` with 31,086 verses from the Public Domain *Bible in Basic English*, plus `sample_osis_pd.xml`).
+- `fixtures/shows/` and `fixtures/scriptures/`: Synthetic `.show.json` presentation fixture and strictly `Public Domain` scripture corpus (`bbe_public_domain.zdat` with 31,086 verses from the Public Domain *Bible in Basic English*, plus `sample_osis_pd.xml`).
 
 ## Planned Core Subsystems (Built From Scratch in Pure Go + Clean-Room Web Views)
 

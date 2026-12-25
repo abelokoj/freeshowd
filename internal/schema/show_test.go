@@ -2,6 +2,9 @@ package schema_test
 
 import (
 	"bufio"
+	"bytes"
+	"compress/zlib"
+	"encoding/binary"
 	"os"
 	"path/filepath"
 	"strings"
@@ -20,15 +23,23 @@ func TestBaselineFixtures(t *testing.T) {
 		t.Fatalf("expected 2 slides in baseline fixture, got %d", len(doc.Slides))
 	}
 
-	tsvPath := filepath.Join("..", "..", "fixtures", "scriptures", "bbe_public_domain.tsv")
-	f, err := os.Open(tsvPath)
+	zdatPath := filepath.Join("..", "..", "fixtures", "scriptures", "bbe_public_domain.zdat")
+	raw, err := os.ReadFile(zdatPath)
 	if err != nil {
-		t.Fatalf("open Public Domain scripture fixture failed: %v", err)
+		t.Fatalf("read Public Domain binary scripture fixture failed: %v", err)
 	}
-	defer f.Close()
+	if len(raw) < 16 || string(raw[:5]) != "BBEPD" {
+		t.Fatalf("invalid BBEPD binary header")
+	}
+	expectedCount := binary.LittleEndian.Uint32(raw[8:12])
+	zr, err := zlib.NewReader(bytes.NewReader(raw[16:]))
+	if err != nil {
+		t.Fatalf("zlib.NewReader failed: %v", err)
+	}
+	defer zr.Close()
 
-	sc := bufio.NewScanner(f)
-	verses := 0
+	sc := bufio.NewScanner(zr)
+	var verses uint32
 	sawHeader := false
 	for sc.Scan() {
 		line := sc.Text()
@@ -48,7 +59,7 @@ func TestBaselineFixtures(t *testing.T) {
 	if !sawHeader {
 		t.Fatalf("expected Public Domain header in scripture fixture")
 	}
-	if verses < 31000 {
-		t.Fatalf("expected >= 31000 Public Domain verses, got %d", verses)
+	if verses != expectedCount || verses != 31086 {
+		t.Fatalf("expected 31086 Public Domain verses, got %d (header=%d)", verses, expectedCount)
 	}
 }
