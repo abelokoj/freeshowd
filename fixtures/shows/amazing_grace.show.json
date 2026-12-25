@@ -1,0 +1,58 @@
+{
+  "name": "Morning Lyric Set (Synthetic Fixture)",
+  "category": "presentation",
+  "settings": {
+    "activeLayout": "default",
+    "template": null
+  },
+  "timestamps": {
+    "created": 1735084800,
+    "modified": 1735084800,
+    "used": null
+  },
+  "meta": {
+    "title": "Amazing Grace",
+    "author": "John Newton (1779, Public Domain)"
+  },
+  "slides": {
+    "s1": {
+      "group": "Verse 1",
+      "notes": "Cue warm wash",
+      "items": [
+        {
+          "type": "text",
+          "lines": [
+            "Amazing grace how sweet the sound",
+            "That saved a wretch like me"
+          ]
+        }
+      ]
+    },
+    "s2": {
+      "group": "Verse 2",
+      "notes": "Stage timer 60s",
+      "items": [
+        {
+          "type": "text",
+          "lines": [
+            "Twas grace that taught my heart to fear",
+            "And grace my fears relieved"
+          ]
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "default": {
+      "name": "Default",
+      "slides": [
+        {
+          "id": "s1"
+        },
+        {
+          "id": "s2"
+        }
+      ]
+    }
+  }
+}
